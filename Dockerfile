@@ -8,7 +8,7 @@ FROM sbtscala/scala-sbt:eclipse-temurin-25.0.5.1_2_1.13.1_2.12.21
 RUN apt update && apt install --no-install-recommends -y autoconf bc bison build-essential ca-certificates ccache flex git help2man libfl2 libfl-dev libgoogle-perftools-dev numactl perl perl-doc python3 zlib1g zlib1g-dev && apt clean -y
 WORKDIR /tmp
 ARG REPO=https://github.com/verilator/verilator
-ARG SOURCE_COMMIT=v5.048
+ARG SOURCE_COMMIT=v5.054
 RUN git clone "${REPO}" verilator && cd verilator && git checkout "${SOURCE_COMMIT}" && autoconf && ./configure && make -j `nproc` && make install && cd .. && rm -r verilator && ccache -C
 # (END section modified from Dockerfile for verilator/verilator)
 
